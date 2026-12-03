@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b46">
+<title>TBEA Legal Desk</title>
+<style>
+:root{--navy:#142b46;--blue:#1f5d91;--ink:#1b2733;--muted:#687887;--line:#dce4eb;--bg:#f3f6f9;--white:#fff;--gold:#d5a94b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #91a7bd;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;letter-spacing:-1px}.brand h1{font-size:17px;margin:0;font-weight:650}.brand small{display:block;color:#b9c9d8;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+header .tag{font-size:12px;color:#c6d3df;border:1px solid #51677d;padding:6px 10px;border-radius:30px}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.intro{margin-bottom:22px}.intro h2{font-size:25px;margin:0 0 5px;color:var(--navy)}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:20px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 3px 12px #10263b08}
+.side h3,.panel h3{margin:0 0 14px;font-size:15px;color:var(--navy)}
+.mode{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer;background:white}
+.mode.active{border-color:var(--blue);background:#f0f6fb;box-shadow:inset 3px 0 var(--blue)}.mode b{display:block;font-size:13px}.mode span{display:block;color:var(--muted);font-size:12px}
+.field{margin:0 0 14px}.field label{display:block;font-weight:600;font-size:12px;margin-bottom:6px;color:#34485b}
+input,select,textarea{width:100%;border:1px solid #ccd7e1;border-radius:8px;padding:10px 11px;background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1f5d9115}
+textarea{min-height:112px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:8px;padding:11px 16px;font-weight:650;cursor:pointer;font-size:13px}
+.primary{background:var(--blue);color:white}.secondary{background:#edf2f6;color:var(--navy);border:1px solid var(--line)}
+.output{margin-top:20px;display:none}.output.show{display:block}
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.output-head h3{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#f6f8fa;border:1px solid var(--line);padding:12px;border-radius:9px}.kpi strong{font-size:22px;color:var(--navy);display:block}.kpi span{font-size:11px;color:var(--muted)}
+.result-section{border-top:1px solid var(--line);padding:14px 0}.result-section h4{margin:0 0 9px;color:var(--navy);font-size:14px}.result-section ul{margin:0;padding-left:20px}.result-section li{margin:6px 0;font-size:13px}
+.pill{font-size:10px;text-transform:uppercase;letter-spacing:.06em;background:#fff4dc;color:#805b12;border-radius:20px;padding:4px 8px}
+details{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:10px}summary{cursor:pointer;font-weight:650;font-size:13px;color:var(--navy)}
+.notice{font-size:11px;color:#6d7780;background:#f8fafb;border:1px solid var(--line);padding:10px 12px;border-radius:8px;margin-top:14px}
+footer{max-width:1120px;margin:18px auto 30px;padding:0 18px;color:#7a8792;font-size:11px}
+@media(max-width:760px){header{padding:14px 16px}.tag{display:none}main{margin:20px auto}.layout{grid-template-columns:1fr}.side{order:0}.panel.mainpanel{order:1}.kpis{grid-template-columns:repeat(3,1fr)}.row2{grid-template-columns:1fr}.intro h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">TL</div><div><h1>TBEA Legal Desk</h1><small>Contract & Business Scoping Assistant</small></div></div><div class="tag">Prototype · Secure deployment pending</div></header>
+<main>
+<div class="intro"><h2>Start with the business. Identify the legal gaps.</h2><p>Scope a transaction, prepare stakeholder questions, or screen a contract before drafting or negotiation.</p></div>
+<div class="layout">
+<aside class="panel side">
+<h3>Choose a workflow</h3>
+<div class="mode active" data-mode="scope"><div>◈</div><div><b>Scope a new arrangement</b><span>Turn a business idea into clear questions and decisions.</span></div></div>
+<div class="mode" data-mode="review"><div>▤</div><div><b>Review an existing contract</b><span>Identify clauses, gaps and negotiation points.</span></div></div>
+<div class="mode" data-mode="draft"><div>✎</div><div><b>Prepare a drafting brief</b><span>Collect commercial inputs before drafting.</span></div></div>
+<div class="notice">Use fictional or non-confidential information in this prototype. Do not upload confidential TBEA documents.</div>
+</aside>
+<section class="panel mainpanel">
+<h3 id="formTitle">Business arrangement details</h3>
+<form id="scopeForm">
+<div class="row2">
+<div class="field"><label for="name">Project / transaction name</label><input id="name" placeholder="e.g. Afghanistan Sales"></div>
+<div class="field"><label for="type">Arrangement / contract type</label><input id="type" placeholder="e.g. Sales Agency Agreement"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="stakeholder">Business stakeholder</label><input id="stakeholder" placeholder="e.g. International Marketing"></div>
+<div class="field"><label for="counterparty">Counterparty</label><input id="counterparty" placeholder="Name or proposed role"></div>
+</div>
+<div class="field"><label for="objective">Business objective and proposed arrangement</label><textarea id="objective" placeholder="Explain what the business wants to achieve, what each party will do, proposed commercial model, territory, products/services, etc."></textarea></div>
+<div class="row2">
+<div class="field"><label for="jurisdiction">Countries / governing law under consideration</label><input id="jurisdiction" placeholder="e.g. India and Afghanistan"></div>
+<div class="field"><label for="value">Estimated value / pricing (if known)</label><input id="value" placeholder="Optional"></div>
+</div>
+<div class="field"><label for="concerns">Known concerns or non-negotiables</label><textarea id="concerns" style="min-height:70px" placeholder="Optional: exclusivity, commission, payment, liability, approvals, compliance, etc."></textarea></div>
+<div class="actions"><button class="primary" type="submit">Generate scoping output</button><button class="secondary" type="reset" id="clear">Clear</button></div>
+</form>
+<div class="output" id="output">
+<div class="output-head"><h3>Scoping snapshot</h3><span class="pill">Initial screening · not legal advice</span></div>
+<div class="kpis"><div class="kpi"><strong id="qCount">0</strong><span>Questions to close</span></div><div class="kpi"><strong id="rCount">0</strong><span>Risk areas flagged</span></div><div class="kpi"><strong id="dCount">0</strong><span>Decisions required</span></div></div>
+<div class="result-section"><h4>1. Questions to ask the business team</h4><ul id="questions"></ul></div>
+<div class="result-section"><h4>2. Key risk areas to examine</h4><ul id="risks"></ul></div>
+<div class="result-section"><h4>3. Commercial decisions required</h4><ul id="decisions"></ul></div>
+<div class="result-section"><h4>4. Suggested next steps</h4><ul id="steps"></ul></div>
+<details><summary>Show full stakeholder questionnaire</summary><ul id="fullQuestions"></ul></details>
+<details><summary>Show drafting checklist</summary><ul id="checklist"></ul></details>
+<div class="actions"><button class="secondary" id="download">Download scoping note (.txt)</button><button class="secondary" id="copy">Copy output</button></div>
+</div>
+</section>
+</div>
+</main>
+<footer>Prototype v0.1 · This tool provides issue-spotting prompts only. It does not verify law, sanctions, export controls, tax, or regulatory requirements. All outputs require review by TBEA Legal and relevant business / compliance teams.</footer>
+<script>
+let mode='scope', lastText='';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.mode').forEach(el=>el.addEventListener('click',()=>{
+ document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));el.classList.add('active');mode=el.dataset.mode;
+ $('formTitle').textContent=mode==='scope'?'Business arrangement details':mode==='review'?'Contract review details':'Drafting brief details';
+ $('objective').placeholder=mode==='review'?'Summarise the contract, parties, scope, payment, term, termination and clauses you are concerned about.':mode==='draft'?'Describe the agreed commercial arrangement and what the contract must cover.':'Explain what the business wants to achieve, what each party will do, proposed commercial model, territory, products/services, etc.';
+}));
+function add(id,items){$(id).innerHTML=items.map(x=>'<li>'+esc(x)+'</li>').join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('scopeForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v={name:$('name').value.trim(),type:$('type').value.trim(),stakeholder:$('stakeholder').value.trim(),counterparty:$('counterparty').value.trim(),objective:$('objective').value.trim(),jurisdiction:$('jurisdiction').value.trim(),value:$('value').value.trim(),concerns:$('concerns').value.trim()};
+ if(!v.objective){$('objective').focus();return}
+ let qs=[
+ 'What exact products, services or deliverables are within scope, and what is expressly excluded?',
+ 'Which countries, customers, sectors and sales channels are covered? Is the territory exclusive?',
+ 'Who will perform each activity, and who has authority to make commitments on behalf of TBEA?',
+ 'How will the commercial model work in practice: price, commission / discount, currency, taxes and payment trigger?',
+ 'Who owns customer relationships, leads, quotations, technical discussions and after-sales obligations?',
+ 'What approvals are required internally before a quotation, order, commitment or contract is issued?',
+ 'What performance targets, reporting duties and review periods will apply?',
+ 'What happens on underperformance, breach, change in law, force majeure or termination?',
+ 'What compliance checks are required for the counterparty, beneficial owners, customers, banks and intermediaries?',
+ 'Which law, dispute forum, language and enforcement mechanism are commercially workable?'
+ ];
+ let risks=['Unclear scope, authority or allocation of responsibilities','Commercial mechanics not sufficiently defined (pricing, payment, tax, currency)','Counterparty, customer and intermediary due diligence','Regulatory, sanctions, export-control and cross-border payment exposure where relevant','Liability, product warranty, IP, confidentiality and termination exposure'];
+ let decisions=['Define territory, customer segment and exclusivity','Approve commercial model and calculation/payment mechanics','Set authority limits and approval workflow','Allocate logistics, delivery, insurance, warranty and after-sales responsibilities','Confirm governing law, dispute resolution and enforceability'];
+ let steps=['Obtain written business confirmation of the scope and commercial model','Get Finance, Tax, Compliance, Logistics and relevant technical inputs','Complete counterparty and transaction due diligence','Prepare a term sheet / responsibility matrix before first draft','Draft only after material commercial decisions are closed'];
+ if(mode==='review'){qs=['What is the complete executed version, including schedules, amendments and incorporated documents?','Are the parties, scope, price, milestones and deliverables consistent across the contract and purchase orders?','Are payment triggers, taxes, deductions, set-off and supporting documents objectively defined?','Are acceptance, inspection, warranty and defect remedies workable and time-bound?','Are liability caps, exclusions, indemnities and insurance aligned with the transaction risk?','Can either party suspend or terminate, and what are the consequences and transition duties?','Are governing law, dispute resolution, seat, venue and interim relief clearly drafted?','Are compliance, sanctions, anti-bribery, data, confidentiality and IP protections adequate?','Are notices, assignment, subcontracting, change control and precedence provisions complete?'];}
+ if(mode==='draft'){qs=['What exact obligations and deliverables must each party undertake?','What commercial terms have been approved and by whom?','What assumptions, dependencies and exclusions must be recorded?','What milestones, acceptance criteria and supporting records are required?','What remedies, liability allocation and exit rights are commercially acceptable?','What internal policies, approvals and mandatory clauses apply?'];}
+ if(/agent|commission|distribut/i.test((v.type+' '+v.objective).toLowerCase())){risks.unshift('Agency vs. distributor characterisation: clarify whether the intermediary may bind TBEA, take title, invoice customers or hold inventory');decisions.unshift('Choose one operating model and specify title transfer, invoicing, customer contracting and authority');}
+ if(/afghanistan|iran|russia|syria|cuba|north korea/i.test((v.jurisdiction+' '+v.objective).toLowerCase())){risks.push('Country-specific sanctions, export controls, end-user / end-use restrictions, banking and payment-route checks — specialist verification required');decisions.push('Obtain current sanctions / export-control screening and bank confirmation before any commitment or shipment');}
+ if(v.concerns) qs.unshift('How will the stated concern be addressed in the contract, approval process and operational controls?');
+ const decisions2=decisions.slice(0,5);
+ $('qCount').textContent=qs.length;$('rCount').textContent=risks.length;$('dCount').textContent=decisions2.length;
+ add('questions',qs.slice(0,5));add('risks',risks.slice(0,5));add('decisions',decisions2);add('steps',steps);add('fullQuestions',qs);add('checklist',['Correct legal names, registration details and authority documents','Scope, territory, products / services and exclusions','Price, taxes, currency, invoicing and payment','Delivery, title, risk, acceptance and performance standards','Representations, warranties, indemnities and liability cap','Confidentiality, data protection, IP and permitted use','Compliance, audit, records and cooperation','Term, renewal, suspension, termination and exit assistance','Governing law, dispute resolution, notices and order of precedence','Schedules, approvals and authorised signatories']);
+ lastText=`TBEA LEGAL DESK — SCOPING NOTE\nTransaction: ${v.name||'Not provided'}\nMode: ${mode}\nType: ${v.type||'Not provided'}\nStakeholder: ${v.stakeholder||'Not provided'}\nCounterparty: ${v.counterparty||'Not provided'}\nJurisdiction: ${v.jurisdiction||'Not provided'}\nValue: ${v.value||'Not provided'}\nBusiness objective / description: ${v.objective}\nConcerns: ${v.concerns||'Not provided'}\n\nQUESTIONS\n${qs.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nRISK AREAS\n${risks.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nCOMMERCIAL DECISIONS\n${decisions2.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nNEXT STEPS\n${steps.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nPrototype issue-spotting only. Verify all legal and regulatory matters separately.`;
+ $('output').classList.add('show');$('output').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('clear').addEventListener('click',()=>{$('output').classList.remove('show');lastText=''});
+$('download').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastText],{type:'text/plain'}));a.download='TBEA-scoping-note.txt';a.click();URL.revokeObjectURL(a.href)});
+$('copy').addEventListener('click',async()=>{if(lastText){await navigator.clipboard.writeText(lastText);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy output',1500)}});
+</script>
+</body></html>
